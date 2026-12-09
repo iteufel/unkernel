@@ -247,7 +247,7 @@ export function jitTail(): boolean {
 	// web/src/jit-probe.ts) answers instead of the engine test, to measure chaining on an engine.
 	const pin = (globalThis as { KW_JIT_TAIL?: string }).KW_JIT_TAIL ?? hostEnv("KW_JIT_TAIL");
 	if (pin === "0") return false;
-	if (pin !== "1" && (g.Bun !== undefined || (/AppleWebKit/.test(ua) && /Mobile\//.test(ua) && !/Chrome\/|Chromium\/|Edg\/|Firefox\//.test(ua)))) return false;
+	if (pin !== "1" && g.Bun !== undefined) return false;
 	try {
 		return WebAssembly.validate(TAIL_PROBE);
 	} catch {

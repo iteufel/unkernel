@@ -76,6 +76,8 @@ export interface VkPresentInfo {
 	width: number;
 	height: number;
 	format: string;
+	readback?: number;
+	external?: boolean;
 }
 
 /** Counters per connection (`connection.stats`) and summed over the renderer's connections (`renderer.stats`). */
@@ -2166,7 +2168,7 @@ const handlers: Record<string, Handler> = {
 		const w = img.width;
 		const h = img.height;
 		c.stats.presents++;
-		const info: VkPresentInfo = { connection: c, image: msg.image, texture: img.tex, width: w, height: h, format: img.format };
+		const info: VkPresentInfo = { connection: c, image: msg.image, texture: img.tex, width: w, height: h, format: img.format, readback: msg.readback, external: !!msg.external };
 		c.lastPresented = info;
 		try {
 			c.r.onPresent?.(info);
